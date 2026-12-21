@@ -19,7 +19,7 @@
     ['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
     document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
   </script>
-  <link rel="stylesheet" href="assets/css/site.css?v=88a6ca98">
+  <link rel="stylesheet" href="assets/css/site.css?v=fd70b2aa">
   <style>
     .smain { display: flex; flex-direction: column; gap: 28px; overflow-y: auto; padding-bottom: 64px; }
     .eyebrow, .top p.eyebrow { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--accent); }
@@ -164,6 +164,21 @@
     .n-toy.live .toy-pile { display: block; padding: 0; }
     .n-toy.live .toy { position: absolute; left: 0; top: 0; will-change: transform; visibility: hidden; }
     .n-toy.live .toy.in { visibility: visible; }
+    .toy.gold { overflow: hidden; color: #3A2600; background: linear-gradient(110deg, #B8860B 0%, #FFD34D 30%, #FFF6CC 45%, #FFC233 60%, #B8860B 100%); background-size: 250% 100%; box-shadow: 0 0 0 2px #FFE38A, 0 0 18px 4px rgba(255,196,40,.85), 0 0 46px 12px rgba(255,180,0,.45); animation: goldShine 1.4s linear infinite, goldPulse 1s ease-in-out infinite alternate; z-index: 3; }
+    .toy.gold .logo { font-size: 18px; }
+    .glint { position: absolute; width: 10px; height: 10px; pointer-events: none; background: radial-gradient(circle, #fff 0 18%, transparent 20%), linear-gradient(#fff, #fff) center / 2px 100% no-repeat, linear-gradient(#fff, #fff) center / 100% 2px no-repeat; opacity: 0; animation: glint 1.2s ease-in-out infinite; }
+    .glint.g1 { left: 14%; top: 4px; } .glint.g2 { left: 58%; top: 22px; animation-delay: .4s; } .glint.g3 { left: 84%; top: 6px; animation-delay: .8s; }
+    @keyframes goldShine { to { background-position: -250% 0; } }
+    @keyframes goldPulse { from { filter: brightness(1); } to { filter: brightness(1.18) saturate(1.2); } }
+    @keyframes glint { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0deg); } 50% { opacity: 1; transform: scale(1.2) rotate(45deg); } }
+    .n-toy.powered { animation: powered 1.6s ease-out; }
+    @keyframes powered { 0% { box-shadow: inset 0 0 0 2px #FFD34D, inset 0 0 60px rgba(255,200,40,.6); } 100% { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 14%, transparent); } }
+    .n-line.last { position: relative; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+    .egg-hats { display: inline-flex; align-items: center; gap: .04em; margin-left: .15em; pointer-events: none; }
+    .egg-hats img { width: 1.05em; height: 1.05em; object-fit: contain; opacity: 0; transform: translateY(20px) scale(.4); animation: hatPop 2.4s cubic-bezier(0.34, 1.45, 0.64, 1) forwards; animation-delay: calc(var(--i) * 90ms); filter: drop-shadow(0 6px 8px rgba(11,27,63,.22)); }
+    @keyframes hatPop { 0% { opacity: 0; transform: translateY(20px) scale(.4); } 18% { opacity: 1; transform: translateY(-6px) scale(1.05); } 26% { transform: translateY(0) scale(1); } 82% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-14px) scale(.9); } }
+    .n-word.swap { animation: wordSwap .5s cubic-bezier(0.34, 1.45, 0.64, 1); }
+    @keyframes wordSwap { from { opacity: 0; transform: translateY(.3em); } to { opacity: 1; transform: none; } }
     .n-num .t-reel-col.landed { -webkit-mask-image: none; mask-image: none; }
     @media (prefers-reduced-motion: reduce) { .n-word { opacity: 1; transform: none; filter: none; transition: none; } }
     @media (max-width: 1280px) { .numbers { padding: 36px 36px 40px; } }
@@ -737,6 +752,26 @@
       Composite.add(engine.world, mc);
       Events.on(mc, 'startdrag', () => { box.classList.add('grabbing', 'touched'); });
       Events.on(mc, 'enddrag', () => box.classList.remove('grabbing'));
+      // Easter egg: after 10 tosses, a golden "2am coffee" power-up drops in
+      let tosses = 0, brewed = false;
+      Events.on(mc, 'enddrag', () => { if (++tosses >= 10 && !brewed) { brewed = true; dropCoffee(); } });
+      function dropCoffee() {
+        const el = document.createElement('span');
+        el.className = 'toy gold in';
+        el.innerHTML = '<span class="logo" aria-hidden="true">☕</span>2am coffee<i class="glint g1"></i><i class="glint g2"></i><i class="glint g3"></i>';
+        box.querySelector('.toy-pile').appendChild(el);
+        const ew = el.offsetWidth, eh = el.offsetHeight;
+        const b = Bodies.rectangle(box.clientWidth / 2, -50, ew, eh, { chamfer: { radius: eh / 2 - 1 }, restitution: .6, friction: .2, frictionAir: .01, density: .004 });
+        Body.setAngularVelocity(b, .12);
+        items.push({ el, b, w: ew, h: eh, added: true, at: 0 });
+        Composite.add(engine.world, b);
+        setTimeout(() => {
+          items.forEach(it => { if (it.b !== b && it.added) Body.setVelocity(it.b, { x: (Math.random() - .5) * 16, y: -10 - Math.random() * 9 }); });
+          box.classList.add('powered');
+          setTimeout(() => box.classList.remove('powered'), 1600);
+          if (window.senToast) window.senToast('☕ Power‑up! You found the real tool.', 'gold');
+        }, 650);
+      }
       new ResizeObserver(() => setWalls()).observe(box);
       Runner.run(runner, engine); running = true;
     }
@@ -750,5 +785,35 @@
     io.observe(box);
   })();
 </script>
+<script>
+  // Easter egg: tap "1 person." five times and the 1 spins to 5 hats
+  (function () {
+    const last = document.querySelector('.n-line.last');
+    if (!last) return;
+    let taps = 0, timer, busy = false;
+    function spinTo(strip, from, to) {
+      strip.style.transition = 'none';
+      strip.style.transform = 'translateY(calc(var(--reel-cell) * -' + from + '))';
+      void strip.offsetHeight;
+      strip.style.transition = 'transform 1.1s var(--reel-ease)';
+      strip.style.transform = 'translateY(calc(var(--reel-cell) * -' + (20 + to) + '))';
+    }
+    function swapWord(word, text) { word.classList.remove('swap'); word.textContent = text; void word.offsetWidth; word.classList.add('swap'); }
+    last.addEventListener('click', () => {
+      clearTimeout(timer); timer = setTimeout(() => taps = 0, 1600);
+      if (++taps < 5 || busy) return;
+      taps = 0; busy = true;
+      const strip = last.querySelector('.t-reel-strip'), word = last.querySelector('.n-word');
+      if (!strip || !word) { busy = false; return; }
+      spinTo(strip, 1, 5); swapWord(word, 'hats.');
+      const wrap = document.createElement('span'); wrap.className = 'egg-hats'; wrap.setAttribute('aria-hidden', 'true');
+      document.querySelectorAll('.tl-hat').forEach((h, i) => { const im = document.createElement('img'); im.src = h.getAttribute('src'); im.alt = ''; im.style.setProperty('--i', i); wrap.appendChild(im); });
+      last.appendChild(wrap);
+      if (window.senToast) window.senToast('🎩 Five hats, one head. You found it.');
+      setTimeout(() => { wrap.remove(); spinTo(strip, 5, 1); swapWord(word, 'person.'); setTimeout(() => busy = false, 1100); }, 3000);
+    });
+  })();
+</script>
+<script src="assets/js/eggs.js?v=ebb9775a" defer></script>
 </body>
 </html>
