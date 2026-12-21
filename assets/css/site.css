@@ -295,3 +295,17 @@ html, body, .main { touch-action: manipulation; }
 .sen-toast { position: fixed; left: 50%; bottom: 28px; z-index: 9999; max-width: calc(100vw - 32px); padding: 12px 20px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 700; line-height: 1.35; text-align: center; box-shadow: 0 12px 30px rgba(11,27,63,.28); opacity: 0; transform: translate(-50%, 16px); transition: opacity .3s ease, transform .4s cubic-bezier(0.34, 1.45, 0.64, 1); pointer-events: none; }
 .sen-toast.show { opacity: 1; transform: translate(-50%, 0); }
 .sen-toast.gold { background: linear-gradient(110deg, #B8860B, #FFD34D 35%, #FFF4C4 50%, #FFC233 65%, #B8860B); color: #3A2600; box-shadow: 0 0 0 2px #FFE38A, 0 12px 34px rgba(255,190,40,.55); }
+.loc-short { display: none; }
+@media (max-width: 860px) { .loc-full { display: none; } .loc-short { display: inline; } }
+.loc-emo { position: relative; display: inline-block; width: 1.3em; height: 1em; margin-left: .3em; vertical-align: -0.12em; }
+.loc-emo i { position: absolute; left: 0; top: 50%; font-style: normal; line-height: 1; opacity: 0; transform: translateY(-50%) scale(.6); animation: locEmo 10s ease-in-out infinite; }
+.loc-emo i:nth-child(2) { animation-delay: 2.5s; } .loc-emo i:nth-child(3) { animation-delay: 5s; } .loc-emo i:nth-child(4) { animation-delay: 7.5s; }
+@keyframes locEmo { 0% { opacity: 0; transform: translateY(-50%) scale(.6); } 4%, 21% { opacity: 1; transform: translateY(-50%) scale(1); } 25%, 100% { opacity: 0; transform: translateY(-50%) scale(.6); } }
+@media (prefers-reduced-motion: reduce) { .loc-emo i { animation: none; } .loc-emo i:first-child { opacity: 1; transform: translateY(-50%); } }
+@media (max-width: 860px) { .loc-emo { width: 1.15em; margin-left: .22em; } }
+@media (max-width: 374px) { .me .handle { font-size: 12px; } }
+.ph-flag { display: block; width: 1.2em; height: .6em; border-radius: 2px; box-shadow: 0 0 0 .5px rgba(0,0,0,.25); }
+.role-short { display: none; }
+.handle .role-full { display: block; }
+.handle .sep { display: none; }
+@media (max-width: 860px) { .handle .role-full { display: none; } .role-short, .handle .sep { display: inline; } }
