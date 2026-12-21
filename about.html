@@ -19,7 +19,7 @@
     ['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
     document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
   </script>
-  <link rel="stylesheet" href="assets/css/site.css?v=5d98aa10">
+  <link rel="stylesheet" href="assets/css/site.css?v=e1289242">
   <style>
     .smain { display: flex; flex-direction: column; gap: 28px; overflow-y: auto; padding-bottom: 64px; }
     .eyebrow, .top p.eyebrow { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--accent); }
@@ -103,6 +103,30 @@
     .amain { display: flex; flex-direction: column; gap: 28px; overflow-y: auto; padding-bottom: 64px; }
     .amain .top h1 { font-size: clamp(32px, 3.4vw, 54px); }
     .amain h2 { margin: 0; letter-spacing: -0.03em; }
+    .numbers { flex: none; margin: 30px 0 34px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; align-items: start; padding: 44px 48px; border-radius: 26px; background: var(--white); color: var(--ink); box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .numbers.tint { background: var(--accent-soft); box-shadow: none; }
+    .numbers::before { content: ""; position: absolute; width: 520px; height: 520px; right: -160px; top: -220px; border-radius: 50%; background: radial-gradient(circle, var(--glow-a), transparent 65%); opacity: .9; pointer-events: none; }
+    .n-eyebrow { margin: 0 0 12px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .26em; color: var(--accent); }
+    .numbers h2 { margin: 0 0 14px; font-size: clamp(30px, 3.4vw, 46px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: var(--ink); text-wrap: balance; }
+    .numbers .n-sub { margin: 0; color: var(--muted); font-size: 15px; max-width: 34ch; }
+    .n-head { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 32px; }
+    .n-head h2 { margin-bottom: 0; }
+    .n-head .n-sub { padding-bottom: 4px; }
+    .n-lines { --reel-cell: 1.12em; position: relative; margin: 0; padding: 0; list-style: none; font-size: clamp(32px, 4.4vw, 62px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.12; }
+    .n-line { display: flex; align-items: center; gap: .28em; white-space: nowrap; }
+    .n-num { display: inline-flex; color: var(--accent); }
+    .n-line.last .n-num { color: var(--ink); }
+    .n-line.last .n-word { color: var(--accent); }
+    .n-word { color: var(--ink); opacity: 0; transform: translateY(.18em); filter: blur(3px); transition: opacity .5s ease, transform .6s cubic-bezier(0.34, 1.45, 0.64, 1), filter .5s ease; transition-delay: calc(var(--i) * 130ms + 450ms); }
+    .numbers.go .n-word { opacity: 1; transform: none; filter: none; }
+    .n-num .t-reel-col.landed { -webkit-mask-image: none; mask-image: none; }
+    @media (prefers-reduced-motion: reduce) { .n-word { opacity: 1; transform: none; filter: none; transition: none; } }
+    @media (max-width: 1280px) { .numbers { padding: 36px 36px 40px; } }
+    @media (max-width: 860px) {
+      .numbers { margin: 24px 0 26px; padding: 28px 22px 30px; gap: 22px; border-radius: 22px; }
+      .n-lines { font-size: clamp(28px, 9vw, 40px); }
+      .n-line { white-space: normal; }
+    }
     .a-hero { display: grid; grid-template-columns: minmax(200px, .8fr) minmax(0, 2.2fr); gap: 22px; background: var(--white); border-radius: 22px; padding: 22px; }
     .a-story { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 6px 8px; }
     .a-story p { margin: 0; color: var(--body); font-size: 15.5px; line-height: 1.6; max-width: 680px; }
@@ -116,6 +140,7 @@
     .tl-item { display: flex; flex-direction: column; }
     .tl-item h3, .tl-item p, .tl-chips { position: relative; }
     .tl-year { margin: 0 0 6px; font-family: var(--mono); font-size: 12px; color: var(--accent); }
+    .tl-inhouse { margin: -2px 0 6px; font-size: 12.5px; font-weight: 700; color: var(--accent); }
     .tl-year em { font-style: normal; font-family: inherit; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-left: 6px; padding: 2px 7px; border-radius: 999px; background: var(--accent); color: #fff; }
     .tl-item h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.25; }
     .tl-item > p:not(.tl-year) { margin: 0; font-size: 13.5px; color: var(--body); }
@@ -302,7 +327,7 @@
 
     <div class="side-foot">
       <span class="bubble" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
-      <span>Open for new projects<br>© 2026 Sen Taningco</span>
+      <span>In‑house at VZN Frames<br>Select projects · © 2026</span>
     </div>
     </div>
     <script>
@@ -349,8 +374,22 @@
         <p class="a-lead">I’m Sen. I make AI ads and the systems behind them for e‑commerce and beauty brands.</p>
         <p>I started as a graphic designer. Social media came next: managing brands’ feeds day to day and working as a virtual assistant behind the scenes. That’s where I learned how a small business actually runs.</p>
         <p>Clients started asking for more, so I learned to build what they needed: websites, automations that take repetitive work off their plate, and email flows that look as good as they sell.</p>
-        <p>Today I’m an AI marketing specialist. I make AI UGC ads and product creative, and I still build the systems behind them. Design, social, ops, web, email and AI, from one person who knows how they fit together.</p>
+        <p>Today I’m an AI marketing specialist, in‑house at VZN Frames, a polarised sunglasses brand. I make AI UGC ads and product creative, and I still build the systems behind them. Design, social, ops, web, email and AI, from one person who knows how they fit together.</p>
       </div>
+    </section>
+
+    <section class="numbers tint" aria-labelledby="n-title">
+      <div class="n-head">
+        <div><p class="n-eyebrow">BY THE NUMBERS</p><h2 id="n-title">Six years. Every hat.</h2></div>
+        <p class="n-sub">Design, ads, websites, email, automations, and whatever lands in the inbox at 2am.</p>
+      </div>
+      <ul class="n-lines">
+        <li class="n-line" style="--i:0"><span class="n-num" data-value="15,000+">15,000+</span><span class="n-word">posts &amp; stories.</span></li>
+        <li class="n-line" style="--i:1"><span class="n-num" data-value="23">23</span><span class="n-word">websites.</span></li>
+        <li class="n-line" style="--i:2"><span class="n-num" data-value="180+" data-since="2026-12-01" data-per-day="12">180+</span><span class="n-word">ad creatives.</span></li>
+        <li class="n-line" style="--i:3"><span class="n-num" data-value="13">13</span><span class="n-word">brands.</span></li>
+        <li class="n-line last" style="--i:4"><span class="n-num" data-value="1">1</span><span class="n-word">person.</span></li>
+      </ul>
     </section>
 
     <section aria-labelledby="tl-title">
@@ -388,8 +427,9 @@
           <span class="tl-dot" aria-hidden="true"></span>
           <p class="tl-year">2025–now <em>Now</em></p>
           <h3>AI marketing specialist</h3>
+          <p class="tl-inhouse">In‑house at VZN Frames since Dec 2026</p>
           <p>AI UGC ads and product creative, no camera crew or cast, plus the systems behind them.</p>
-          <div class="tl-chips"><span>Higgsfield</span><span>ChatGPT</span><span>Gemini</span><span>CapCut</span></div>
+          <div class="tl-chips"><span>Higgsfield</span><span>VidLab</span><span>Kie.ai</span><span>ArtCraft</span><span>ChatGPT</span><span>Gemini</span><span>CapCut</span></div>
         </li>
       </ol>
     </section>
@@ -406,7 +446,7 @@
 
     <section class="a-brands" aria-labelledby="b-title">
       <p class="eyebrow center" id="b-title">BRANDS I’VE WORKED WITH</p>
-      <ul class="brand-row"><li>HerWay Beauty</li><li>Endless Beauty Aesthetics</li><li>Absolute Beauty by Laurie</li><li>King Khloe</li><li>Beat by Mookie</li><li>Kavelen</li><li>KELSO</li></ul>
+      <ul class="brand-row"><li>VZN Frames</li><li>HerWay Beauty</li><li>Endless Beauty Aesthetics</li><li>Absolute Beauty by Laurie</li><li>King Khloe</li><li>Beat by Mookie</li><li>Kavelen</li><li>KELSO</li><li>The Bodyology Loft</li><li>Shani’s Beauty</li><li>Me, Myself, and I Spa</li><li>Body Depot</li><li>FINESSE Beauty &amp; Body Contouring</li></ul>
     </section>
 
     <section class="cta-band">
@@ -510,6 +550,70 @@
     });
     d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
     d.addEventListener('close', () => { if (opener) opener.focus(); });
+  })();
+</script>
+<script>
+  // Spinning counter (transitions.dev): each digit is a 0-9 reel that spins, then lands
+  (function () {
+    const nums = [...document.querySelectorAll('.n-num')];
+    if (!nums.length) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.setAttribute('aria-hidden', 'true');
+    svg.style.position = 'absolute';
+    document.body.appendChild(svg);
+    const cols = [];
+    // Live estimate: about 12 ads (10 statics + 2 videos) per weekday since the start date, rounded down to the nearest 10
+    nums.forEach(el => {
+      if (!el.dataset.since) return;
+      const d = new Date(el.dataset.since + 'T00:00:00'), today = new Date(); today.setHours(0, 0, 0, 0);
+      let days = 0;
+      for (; d < today; d.setDate(d.getDate() + 1)) if (d.getDay() % 6) days++;
+      const est = Math.floor(days * (+el.dataset.perDay || 0) / 10) * 10;
+      if (est > 0) { el.dataset.value = est + '+'; el.textContent = est + '+'; }
+    });
+    nums.forEach((el, n) => {
+      const val = el.dataset.value;
+      const sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = val;
+      const reel = document.createElement('span'); reel.className = 't-reel'; reel.setAttribute('aria-hidden', 'true');
+      val.split('').forEach(ch => {
+        if (!/[0-9]/.test(ch)) { const c = document.createElement('span'); c.className = 't-reel-char'; c.textContent = ch; reel.appendChild(c); return; }
+        const col = document.createElement('span'); col.className = 't-reel-col';
+        const strip = document.createElement('span'); strip.className = 't-reel-strip';
+        for (let k = 0; k < 30; k++) { const d = document.createElement('span'); d.className = 't-reel-digit'; d.textContent = k % 10; strip.appendChild(d); }
+        col.appendChild(strip); reel.appendChild(col);
+        const id = 'reel-blur-' + cols.length;
+        const f = document.createElementNS(NS, 'filter'); f.id = id; f.setAttribute('x', '-20%'); f.setAttribute('y', '-50%'); f.setAttribute('width', '140%'); f.setAttribute('height', '200%');
+        const g = document.createElementNS(NS, 'feGaussianBlur'); g.setAttribute('stdDeviation', '0 0'); f.appendChild(g); svg.appendChild(f);
+        cols.push({ strip, digit: +ch, blur: g, id, stat: n });
+      });
+      el.replaceChildren(sr, reel);
+    });
+    const ms = v => { v = v.trim(); return v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000; };
+    function spin() {
+      document.querySelector('.numbers').classList.add('go');
+      const cs = getComputedStyle(document.documentElement);
+      const dur = ms(cs.getPropertyValue('--reel-dur')), stag = ms(cs.getPropertyValue('--reel-stagger')), maxBlur = parseFloat(cs.getPropertyValue('--reel-spin-blur'));
+      cols.forEach((c, k) => {
+        const delay = k * stag + c.stat * 130;
+        const target = 'translateY(calc(var(--reel-cell) * -' + (20 + c.digit) + '))';
+        if (reduce) { c.strip.style.transform = target; c.strip.parentNode.classList.add('landed'); return; }
+        c.strip.style.transition = 'transform var(--reel-dur) var(--reel-ease) ' + delay + 'ms';
+        c.strip.style.filter = 'url(#' + c.id + ')';
+        c.strip.style.transform = target;
+        const t0 = performance.now() + delay;
+        (function tick(now) {
+          const p = Math.min(Math.max((now - t0) / dur, 0), 1);
+          const b = now < t0 ? 0 : maxBlur * Math.pow(1 - p, 2.2);
+          c.blur.setAttribute('stdDeviation', '0 ' + b.toFixed(2));
+          if (p < 1) requestAnimationFrame(tick); else { c.strip.style.filter = 'none'; c.strip.parentNode.classList.add('landed'); }
+        })(performance.now());
+      });
+    }
+    if (reduce || !('IntersectionObserver' in window)) { spin(); return; }
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); requestAnimationFrame(spin); } }, { threshold: 0.5 });
+    io.observe(document.querySelector('.n-lines'));
   })();
 </script>
 </body>
