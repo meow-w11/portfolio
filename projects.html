@@ -19,7 +19,7 @@
     ['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
     document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
   </script>
-  <link rel="stylesheet" href="assets/css/site.css?v=5d98aa10">
+  <link rel="stylesheet" href="assets/css/site.css?v=e1289242">
   <style>
     .pmain { display: flex; flex-direction: column; gap: 22px; overflow-y: auto; padding-bottom: 64px; }
     .eyebrow { margin: 0 0 8px !important; font-size: 12px !important; font-weight: 700; letter-spacing: .12em; color: var(--accent) !important; }
@@ -424,7 +424,7 @@
 
     <div class="side-foot">
       <span class="bubble" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
-      <span>Open for new projects<br>© 2026 Sen Taningco</span>
+      <span>In‑house at VZN Frames<br>Select projects · © 2026</span>
     </div>
     </div>
     <script>
@@ -488,11 +488,11 @@
         </div>
         <div class="pbody">
           <div class="ptools"><span class="ttile" style="--c:#10A37F" data-i="C" title="ChatGPT" role="img" aria-label="ChatGPT"><svg aria-hidden="true"><use href="#tg-openai-icon"/></svg></span><span class="ttile" style="--c:#D97757" data-i="C" title="Claude" role="img" aria-label="Claude"><svg aria-hidden="true"><use href="#tg-claude"/></svg></span><span class="ttile" style="--c:#00C4CC" data-i="C" title="Canva" role="img" aria-label="Canva"><svg aria-hidden="true"><use href="#tg-canva"/></svg></span></div>
-          <div class="pmeta"><span class="cat">AI UGC</span><span>VZN Frames · Eyewear</span><span class="badge-feat">New</span></div>
-          <h3>Sample images for VZN Frames</h3>
-          <p>Sample ads for the St Barts⁺ polarised range: Christmas gift stills, product heroes, a fit guide and a glare test, written in British English for the man who buys once and buys well.</p>
+          <div class="pmeta"><span class="cat">AI UGC</span><span>VZN Frames · Eyewear</span><span class="badge-feat">In‑house</span></div>
+          <h3>In‑house AI creative for VZN Frames</h3>
+          <p>I’m now on the team at VZN Frames, a quiet‑luxury polarised sunglasses brand. These are the sample ads I pitched before joining: gift stills, product heroes, a fit guide and a glare test, written in British English for the man who buys once and buys well.</p>
           <div class="ptags"><span class="spill" style="--c:#7C3AED">AI models</span><span class="spill" style="--c:#E8890C">Ad design</span><span class="spill" style="--c:#0E9F6E">Copywriting</span></div>
-          <button type="button" class="open">See all 12 samples <span aria-hidden="true">→</span></button>
+          <button type="button" class="open">See all 12 ads <span aria-hidden="true">→</span></button>
         </div>
         <template class="detail">
           <div class="img-gallery funnel">
@@ -510,7 +510,7 @@
             <figure class="fn-fig"><span class="fn-tag fn-bot" tabindex="0"><i aria-hidden="true"></i>Bottom of funnel</span><img src="assets/img/a1c7f078a1ea.webp" alt="VZN Frames sample ad: Zoom in on these finely tuned frames." loading="lazy" decoding="async"><figcaption>“Zoom in on these finely tuned frames.” · Story ad</figcaption></figure>
           </div>
           <h4>The brief</h4>
-          <p>A set of sample images to show how I’d approach VZN Frames’ quiet‑luxury look and voice, built around the St Barts⁺ polarised frames in the run‑up to Christmas.</p>
+          <p>Before I joined VZN Frames, I pitched a set of sample ads to show how I’d handle their quiet‑luxury look and voice, built around the St Barts⁺ polarised frames in the run‑up to Christmas. Today I make their ads in‑house.</p>
           <h4>What I made</h4>
           <ul>
             <li>Gift‑led Christmas stills: the frames in a gift box, on a tree, on a red ribbon and beside a Christmas list.</li>
@@ -520,6 +520,8 @@
             <li>Planned across the funnel: top‑of‑funnel brand and lifestyle ads, middle‑of‑funnel reasons to choose VZN, and bottom‑of‑funnel ads that answer the last doubts before buying.</li>
             <li>Square, 4:5 and 9:16 sizes, ready for feed and stories.</li>
           </ul>
+          <h4>Now</h4>
+          <p>In‑house, I take VZN’s ad briefs from idea to finished file: AI video ads and statics for the polarised range, with consistent AI models across every campaign.</p>
         </template>
       </article>
       <article class="pcard wide" data-cat="ugc">
@@ -1368,6 +1370,39 @@
     });
     d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
     d.addEventListener('close', () => { if (opener) opener.focus(); });
+  })();
+</script>
+<script>
+  // Number pop-in for project stats (transitions.dev)
+  (function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    const els = document.querySelectorAll('.pstats strong, .fl-num');
+    const groups = [];
+    els.forEach(el => {
+      const node = el.firstChild;
+      if (!node || node.nodeType !== 3 || !node.textContent.trim()) return;
+      const text = node.textContent.trim();
+      const sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = text;
+      const g = document.createElement('span'); g.className = 't-digit-group t-pending'; g.setAttribute('aria-hidden', 'true');
+      const chars = text.split('');
+      chars.forEach((ch, k) => {
+        const d = document.createElement('span'); d.className = 't-digit'; d.textContent = ch;
+        if (chars.length > 2 && k === chars.length - 2) d.dataset.stagger = '1';
+        else if (chars.length > 1 && k === chars.length - 1) d.dataset.stagger = chars.length > 2 ? '2' : '1';
+        g.appendChild(d);
+      });
+      node.replaceWith(sr, g);
+      if (el.classList.contains('fl-num')) g.style.display = 'inline-flex';
+      groups.push(g);
+    });
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      e.target.classList.remove('t-pending');
+      void e.target.offsetHeight;
+      e.target.classList.add('is-animating');
+    }), { threshold: 0.6 });
+    groups.forEach(g => io.observe(g));
   })();
 </script>
 </body>
