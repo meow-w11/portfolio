@@ -229,6 +229,15 @@ a.sig:hover { color: var(--accent); }
   .side.nav-open .socials { order: 2; justify-content: flex-start; margin: 6px 0 18px; padding-top: 18px; border-top: 1px solid var(--line); }
   .side.nav-open .side-foot { order: 3; display: flex; padding-top: 0; }
   html.menu-open, html.menu-open body { overflow: hidden; }
+  .side:not(.nav-open) { background: color-mix(in srgb, #0B1B3F 94%, transparent); border-bottom-color: rgba(255,255,255,.08); box-shadow: 0 6px 18px rgba(11,27,63,.18); }
+  .side:not(.nav-open) .me .name { color: #fff; }
+  .side:not(.nav-open) .me .handle { color: #B9C4DC; }
+  .side:not(.nav-open) .me .handle b { color: #fff; }
+  .side:not(.nav-open) .menu-btn { background: #fff; color: #0B1B3F; }
+  :root[data-theme="dark"] .side:not(.nav-open) { background: color-mix(in srgb, #F2F1EC 94%, transparent); border-bottom-color: rgba(11,27,63,.10); box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+  :root[data-theme="dark"] .side:not(.nav-open) .me .name, :root[data-theme="dark"] .side:not(.nav-open) .me .handle b { color: #0B1B3F; }
+  :root[data-theme="dark"] .side:not(.nav-open) .me .handle { color: #5F6676; }
+  :root[data-theme="dark"] .side:not(.nav-open) .menu-btn { background: #0B1B3F; color: #fff; }
   html.menu-open .float { display: none; }
 }
 .avatar.mono.face, .photo.mono.face { position: relative; overflow: visible; font-size: 0; background: none; border: 0; box-shadow: none; padding: 0; }

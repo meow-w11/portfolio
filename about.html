@@ -19,7 +19,7 @@
     ['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
     document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
   </script>
-  <link rel="stylesheet" href="assets/css/site.css?v=e1289242">
+  <link rel="stylesheet" href="assets/css/site.css?v=88a6ca98">
   <style>
     .smain { display: flex; flex-direction: column; gap: 28px; overflow-y: auto; padding-bottom: 64px; }
     .eyebrow, .top p.eyebrow { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--accent); }
@@ -119,12 +119,37 @@
     .n-line.last .n-word { color: var(--accent); }
     .n-word { color: var(--ink); opacity: 0; transform: translateY(.18em); filter: blur(3px); transition: opacity .5s ease, transform .6s cubic-bezier(0.34, 1.45, 0.64, 1), filter .5s ease; transition-delay: calc(var(--i) * 130ms + 450ms); }
     .numbers.go .n-word { opacity: 1; transform: none; filter: none; }
+    .numbers .tl { position: relative; }
+    .numbers .tl-item.now { background: var(--white); }
+    .n-split { position: relative; padding-top: 26px; border-top: 1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
+    .n-split-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 32px; margin-bottom: 10px; }
+    .n-split-head .n-eyebrow { margin: 0; }
+    .n-aside { margin: 0; max-width: 46ch; color: var(--muted); font-size: 15px; }
+    .tl-hat { display: none; }
+    @media (max-width: 860px) {
+      .n-hint { display: none; }
+      .numbers .tl { padding-left: 0; gap: 10px; }
+      .numbers .tl::before, .numbers .tl-dot { display: none; }
+      .numbers .tl-item, .numbers .tl-item.now { display: grid; grid-template-columns: 58px minmax(0, 1fr); column-gap: 12px; align-items: start; margin: 0; padding: 12px; border-radius: 16px; background: color-mix(in srgb, var(--white) 70%, transparent); border: 0; box-shadow: none; cursor: default; }
+      .numbers .tl-item.now { background: var(--white); box-shadow: var(--shadow); }
+      .numbers .tl-item > *:not(.tl-hat) { grid-column: 2; }
+      .numbers .tl-hat { display: block; grid-column: 1; grid-row: 1 / span 6; width: 58px; height: 58px; object-fit: contain; border-radius: 50%; background: var(--white); }
+      .numbers .tl-item .tl-year { margin: 2px 0 2px; }
+      .numbers .tl-item h3 { font-size: 16px; margin-bottom: 4px; }
+      .numbers .tl-item:not(.now) .tl-chips { display: none; }
+      .numbers .tl-item.lit h3 { color: var(--ink); }
+      .n-split-head { margin-bottom: 14px; }
+      .n-lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; font-size: 34px; }
+      .n-line { flex-direction: column; align-items: flex-start; gap: 2px; white-space: normal; }
+      .n-word { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; color: var(--body); }
+      .n-line.last { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: .25em; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
+      .n-line.last .n-word { font-size: 34px; font-weight: 800; letter-spacing: -0.035em; }
+    }
     .n-num .t-reel-col.landed { -webkit-mask-image: none; mask-image: none; }
     @media (prefers-reduced-motion: reduce) { .n-word { opacity: 1; transform: none; filter: none; transition: none; } }
     @media (max-width: 1280px) { .numbers { padding: 36px 36px 40px; } }
     @media (max-width: 860px) {
       .numbers { margin: 24px 0 26px; padding: 28px 22px 30px; gap: 22px; border-radius: 22px; }
-      .n-lines { font-size: clamp(28px, 9vw, 40px); }
       .n-line { white-space: normal; }
     }
     .a-hero { display: grid; grid-template-columns: minmax(200px, .8fr) minmax(0, 2.2fr); gap: 22px; background: var(--white); border-radius: 22px; padding: 22px; }
@@ -380,22 +405,12 @@
 
     <section class="numbers tint" aria-labelledby="n-title">
       <div class="n-head">
-        <div><p class="n-eyebrow">BY THE NUMBERS</p><h2 id="n-title">Six years. Every hat.</h2></div>
-        <p class="n-sub">Design, ads, websites, email, automations, and whatever lands in the inbox at 2am.</p>
+        <div><p class="n-eyebrow">FIVE ROLES, ONE TOOLKIT</p><h2 id="n-title">Six years. Every hat.</h2></div>
+        <p class="n-sub">Each step added a skill. I kept all of them.<span class="n-hint"> Hover or tap a role to try on its hat.</span></p>
       </div>
-      <ul class="n-lines">
-        <li class="n-line" style="--i:0"><span class="n-num" data-value="15,000+">15,000+</span><span class="n-word">posts &amp; stories.</span></li>
-        <li class="n-line" style="--i:1"><span class="n-num" data-value="23">23</span><span class="n-word">websites.</span></li>
-        <li class="n-line" style="--i:2"><span class="n-num" data-value="180+" data-since="2026-12-01" data-per-day="12">180+</span><span class="n-word">ad creatives.</span></li>
-        <li class="n-line" style="--i:3"><span class="n-num" data-value="13">13</span><span class="n-word">brands.</span></li>
-        <li class="n-line last" style="--i:4"><span class="n-num" data-value="1">1</span><span class="n-word">person.</span></li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="tl-title">
-      <div class="sec-head"><h2 id="tl-title">Five roles, one toolkit.</h2><span>Each step added a skill. I kept all of them.</span></div>
       <ol class="tl">
         <li class="tl-item" data-hat="0">
+          <img class="tl-hat" src="assets/img/1bed53a407bd.webp" alt="" aria-hidden="true" width="560" height="560" loading="lazy" decoding="async">
           <span class="tl-dot" aria-hidden="true"></span>
           <p class="tl-year">2020</p>
           <h3>Graphic designer</h3>
@@ -403,6 +418,7 @@
           <div class="tl-chips"><span>Photoshop</span><span>Illustrator</span><span>Canva</span></div>
         </li>
         <li class="tl-item" data-hat="1">
+          <img class="tl-hat" src="assets/img/597b4d04d6db.webp" alt="" aria-hidden="true" width="560" height="560" loading="lazy" decoding="async">
           <span class="tl-dot" aria-hidden="true"></span>
           <p class="tl-year">2021–2025</p>
           <h3>Social media manager &amp; virtual assistant</h3>
@@ -410,6 +426,7 @@
           <div class="tl-chips"><span>Meta Business Suite</span><span>Notion</span><span>Slack</span></div>
         </li>
         <li class="tl-item" data-hat="2">
+          <img class="tl-hat" src="assets/img/ad145c2ca6aa.webp" alt="" aria-hidden="true" width="560" height="560" loading="lazy" decoding="async">
           <span class="tl-dot" aria-hidden="true"></span>
           <p class="tl-year">2021–2025</p>
           <h3>Web developer &amp; automations</h3>
@@ -417,6 +434,7 @@
           <div class="tl-chips"><span>Shopify</span><span>Wix</span><span>Make.com</span></div>
         </li>
         <li class="tl-item" data-hat="3">
+          <img class="tl-hat" src="assets/img/0bc21a91cff0.webp" alt="" aria-hidden="true" width="560" height="560" loading="lazy" decoding="async">
           <span class="tl-dot" aria-hidden="true"></span>
           <p class="tl-year">2021–2025</p>
           <h3>Email designer</h3>
@@ -424,6 +442,7 @@
           <div class="tl-chips"><span>Klaviyo</span><span>Mailchimp</span><span>Omnisend</span></div>
         </li>
         <li class="tl-item now" data-hat="4">
+          <img class="tl-hat" src="assets/img/d880d7033190.webp" alt="" aria-hidden="true" width="560" height="560" loading="lazy" decoding="async">
           <span class="tl-dot" aria-hidden="true"></span>
           <p class="tl-year">2025–now <em>Now</em></p>
           <h3>AI marketing specialist</h3>
@@ -432,7 +451,18 @@
           <div class="tl-chips"><span>Higgsfield</span><span>VidLab</span><span>Kie.ai</span><span>ArtCraft</span><span>ChatGPT</span><span>Gemini</span><span>CapCut</span></div>
         </li>
       </ol>
+      <div class="n-split">
+        <div class="n-split-head"><p class="n-eyebrow">BY THE NUMBERS</p><p class="n-aside">Design, ads, websites, email, automations, and whatever lands in the inbox at 2am.</p></div>
+      <ul class="n-lines">
+        <li class="n-line" style="--i:0"><span class="n-num" data-value="15,000+">15,000+</span><span class="n-word">posts &amp; stories.</span></li>
+        <li class="n-line" style="--i:1"><span class="n-num" data-value="23">23</span><span class="n-word">websites.</span></li>
+        <li class="n-line" style="--i:2"><span class="n-num" data-value="180+" data-since="2026-12-01" data-per-day="12">180+</span><span class="n-word">ad creatives.</span></li>
+        <li class="n-line" style="--i:3"><span class="n-num" data-value="13">13</span><span class="n-word">brands.</span></li>
+        <li class="n-line last" style="--i:4"><span class="n-num" data-value="1">1</span><span class="n-word">person.</span></li>
+      </ul>
+      </div>
     </section>
+
 
     <section aria-labelledby="w-title">
       <div class="sec-head"><h2 id="w-title">How I work.</h2></div>
