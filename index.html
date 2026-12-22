@@ -19,7 +19,7 @@
     ['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
     document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
   </script>
-  <link rel="stylesheet" href="assets/css/site.css?v=6f9c9742">
+  <link rel="stylesheet" href="assets/css/site.css?v=f3a90c56">
   <style>
     .proj-list a { display: flex; align-items: center; gap: 9px; min-height: 32px; font-size: 13px; font-weight: 500; color: var(--body); text-decoration: none; }
     .proj-list { gap: 0 !important; margin-top: 8px !important; }
@@ -265,7 +265,7 @@
       <div class="bento-in">
         <div class="bento">
 
-          <section class="card intro" aria-label="Intro">
+          <section class="card intro flip-card" aria-label="Intro">
             
             <div class="photo mono face" aria-hidden="true"><img src="assets/img/824bceaca46b.webp" alt="" width="500" height="580" decoding="async"></div>
             <div class="hi">HI, I'M</div>
@@ -274,6 +274,12 @@
             <div class="roles">GENERATIVE<br>AD CREATIVE<br>AI UGC · AUTOMATIONS</div>
             <div class="tag">No camera. No cast.<br><b>Just ads that sell.</b></div>
             <a class="sig" href="https://www.linkedin.com/in/sentaningco/" target="_blank" rel="noopener"><span aria-hidden="true"></span>Follow on LinkedIn</a>
+            <button type="button" class="flip-btn" aria-label="Flip the card to see a real photo of Sen">↻ The real me</button>
+            <figure class="i-back" aria-hidden="true">
+              <img src="assets/img/02edb858d23d.webp" alt="Sen smiling in a barong, with Godzilla and Ultraman statues behind him" width="600" height="800" loading="lazy" decoding="async">
+              <figcaption><small>Not AI‑generated</small><b>Godzilla can confirm.</b></figcaption>
+              <button type="button" class="flip-btn back" tabindex="-1" aria-label="Flip back to the 3D avatar">↺ Back to 3D</button>
+            </figure>
           </section>
 
           <section class="card projects" id="projects" aria-labelledby="h-projects">
@@ -479,6 +485,24 @@
     });
     d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
     d.addEventListener('close', () => { if (opener) opener.focus(); });
+  })();
+</script>
+<script>
+  // Flip the intro card to a real photo
+  (function () {
+    const card = document.querySelector('.intro.flip-card');
+    if (!card) return;
+    const back = card.querySelector('.i-back'), frontBtn = card.querySelector(':scope > .flip-btn'), backBtn = back.querySelector('.flip-btn');
+    function set(on) {
+      card.classList.toggle('flipped', on);
+      back.setAttribute('aria-hidden', on ? 'false' : 'true');
+      backBtn.tabIndex = on ? 0 : -1; frontBtn.tabIndex = on ? -1 : 0;
+      (on ? backBtn : frontBtn).focus({ preventScroll: true });
+    }
+    card.addEventListener('click', e => {
+      if (card.classList.contains('flipped')) { e.preventDefault(); set(false); return; }
+      if (e.target.closest('.flip-btn, .photo')) set(true);
+    });
   })();
 </script>
 <script src="assets/js/eggs.js?v=ebb9775a" defer></script>
