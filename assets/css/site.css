@@ -343,3 +343,11 @@ html.no-loader #loader { display: none; }
 @keyframes ldSlide { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
 @keyframes ldFailsafe { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .ld-head, .ld-bar i { animation: none; } .ld-bar i { width: 100%; } }
+/* Content protection */
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea, select, [contenteditable], .ctd-mail, .ctd-mail *, .allow-copy { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+img, video, svg { -webkit-user-drag: none; user-drag: none; }
+/* Watermark on the work inside project popups */
+.pd-media figure, .pd-media .acc-wrap, .pd-media > .media.m-pack { position: relative; }
+.pd-media figure::after, .pd-media .acc-wrap::after, .pd-media > .media.m-pack::after { content: "© Sen Taningco"; position: absolute; top: 10px; right: 10px; z-index: 4; padding: 3px 8px; border-radius: 999px; background: rgba(11,27,63,.38); color: rgba(255,255,255,.85); font-family: var(--mono); font-size: 10px; letter-spacing: .08em; pointer-events: none; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.pd-media .acc-wrap::after, .pd-media > .media.m-pack::after { top: auto; bottom: 10px; }
